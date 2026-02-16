@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6c63ff;
+            box-shadow: 0 0 5px rgba(108, 99, 255, 0.5);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #574bdb;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #2ecc71;
+        }
+
+        .error {
+            color: #e74c3c;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Diabetes Prediction</h2>
+
+    <form method="post" action="/predict">
+        <label>Number of Pregnancies</label>
+        <input type="text" name="num_preg" value="{{ form_data.num_preg if form_data else '' }}">
+
+        <label>Glucose Concentration</label>
+        <input type="text" name="glucose_conc" value="{{ form_data.glucose_conc if form_data else '' }}">
+
+        <label>Diastolic Blood Pressure</label>
+        <input type="text" name="diastolic_bp" value="{{ form_data.diastolic_bp if form_data else '' }}">
+
+        <label>Insulin</label>
+        <input type="text" name="insulin" value="{{ form_data.insulin if form_data else '' }}">
+
+        <label>BMI</label>
+        <input type="text" name="bmi" value="{{ form_data.bmi if form_data else '' }}">
+
+        <label>Diabetes Pedigree Function</label>
+        <input type="text" name="diab_pred" value="{{ form_data.diab_pred if form_data else '' }}">
+
+        <label>Age</label>
+        <input type="text" name="age" value="{{ form_data.age if form_data else '' }}">
+
+        <label>Skin Thickness</label>
+        <input type="text" name="skin" value="{{ form_data.skin if form_data else '' }}">
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <div class="result {{ 'success' if 'Not' in prediction_text else 'error' }}">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
